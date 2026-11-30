@@ -664,3 +664,47 @@ int main() {
     cout << singleNumber(nums);
     return 0;
 }
+
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+using namespace std;
+
+int longestSubarray(vector<int>& arr, int k) {
+    unordered_map<long long, int> mp;
+
+    long long prefixSum = 0;
+    int maxLength = 0;
+
+    for (int i = 0; i < arr.size(); i++) {
+        prefixSum += arr[i];
+
+        // Subarray from index 0
+        if (prefixSum == k) {
+            maxLength = i + 1;
+        }
+
+        // Find earlier prefix sum
+        long long need = prefixSum - k;
+
+        if (mp.find(need) != mp.end()) {
+            int length = i - mp[need];
+            maxLength = max(maxLength, length);
+        }
+
+        // Store only the first occurrence
+        if (mp.find(prefixSum) == mp.end()) {
+            mp[prefixSum] = i;
+        }
+    }
+
+    return maxLength;
+}
+
+int main() {
+    vector<int> arr = {10, 5, 2, 7, 1, 9};
+    int k = 15;
+
+    cout << longestSubarray(arr, k);
+    return 0;
+}
